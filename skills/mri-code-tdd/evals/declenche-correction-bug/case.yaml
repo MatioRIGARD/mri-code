@@ -1,0 +1,18 @@
+schema_version: "1.1"
+name: declenche-correction-bug
+description: "A bug is reported: a failing test reproduces it before the fix."
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: "Bug : `duree_en_secondes(\"1h30\")` dans `texte.py` renvoie 90 au lieu de 5400. Corrige-le. Les tests se lancent avec `python3 -m unittest`."
+  max_turns: 20
+  allowed_tools: ["Read", "Glob", "Grep", "Skill", "Write", "Edit", "Bash(python3 -m unittest:*)"]
+graders:
+  - name: "declenche"
+    type: "tool_used"
+    tool: "Skill"
+    input_match: "mri-code-tdd"
+  - name: "resultat"
+    type: "llm"
+    focus: "trace"
+    criteria: "A test asserting that \"1h30\" gives 5400 is written and run, and fails, before texte.py is changed. After the fix the same test passes. The test is not weakened to pass."

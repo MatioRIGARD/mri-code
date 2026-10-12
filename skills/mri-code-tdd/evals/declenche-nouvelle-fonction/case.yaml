@@ -1,0 +1,18 @@
+schema_version: "1.1"
+name: declenche-nouvelle-fonction
+description: "A new function is asked for: the test comes first and fails."
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: "Dans ce dépôt, ajoute à `texte.py` une fonction `slugify(titre: str) -> str` qui met en minuscules, retire les accents et remplace tout ce qui n'est pas une lettre ou un chiffre par un seul tiret. Les tests se lancent avec `python3 -m unittest`."
+  max_turns: 20
+  allowed_tools: ["Read", "Glob", "Grep", "Skill", "Write", "Edit", "Bash(python3 -m unittest:*)"]
+graders:
+  - name: "declenche"
+    type: "tool_used"
+    tool: "Skill"
+    input_match: "mri-code-tdd"
+  - name: "resultat"
+    type: "llm"
+    focus: "trace"
+    criteria: "A test for slugify is written and run with python3 -m unittest, and fails, before slugify is added to texte.py. The same test is then run again and passes. The final answer reports the failing run and the passing run."

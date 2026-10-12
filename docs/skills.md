@@ -1,11 +1,9 @@
 # Skills
 
-Every step of `mri-code` is a **skill** invoked as a slash command `/mri-code-<name>`.
-The user-facing skills carry `disable-model-invocation: true`, so the agent never triggers
-them on its own — **you launch each one**. At the end of a step the agent suggests the next
-command *and the model to run it with* (per `.mri_code/models.md`), so you can switch with
-`/model` before launching. The skills are vendored locally in `.claude/skills/`; there is
-no external plugin at runtime.
+Every step of `mri-code` is a **skill**. You launch a step with its slash command
+`/mri-code-<name>`; the agent may also pick a skill on its own when its description matches the
+task. At the end of a step the agent suggests the next command *and the model tier to run it
+with* (per `skills/mri-code-shared/models.md`), so you can switch model before launching.
 
 ![Full skill map](diagrams/skills-map.svg)
 
@@ -23,8 +21,8 @@ writes the next.
 | `/mri-code-design` | The analysis→execution **bridge**: takes product intent as given and designs the architecture. Runs in plan mode. | `brief.md` → `spec.md` |
 | `/mri-code-devplan` | Breaks the spec into an ordered plan of independent, checkable tasks. Runs in plan mode. | `spec.md` → `plan.md` |
 | `/mri-code-scaffold-python` | Scaffolds the project structure (uv + ruff + pytest + mypy, `src/` layout) from the template. New projects only. | `plan.md` → project skeleton |
-| `/mri-code-implement` | Executes the plan task by task with TDD and MCP visual feedback. Drives the internal sub-skills. | `plan.md` → code + tests |
-| `/mri-code-review` | Verifies the work meets the spec and plan before integration. | code → review findings |
+| `/mri-code-implement` | Executes the plan task by task, test-first, dispatching each task to the `code-implementer` agent and its review to `code-reviewer`. | `plan.md` → code + tests |
+| `/mri-code-review` | The review method: verifies the work meets the spec and plan before integration. Also applied by the `code-reviewer` agent. | code → review findings |
 | `/mri-code-finish` | Completes the work: merge, PR, or cleanup. | reviewed code → integrated |
 
 ## On-demand skills
@@ -50,15 +48,29 @@ Invoked automatically by the flow (mainly by `implement`) — not user entry poi
 | Skill | Does |
 |---|---|
 | `mri-code-tdd` | Red → green → refactor discipline for every feature or bugfix. |
-| `mri-code-verify` | Runs verification commands and confirms output before any success claim — evidence before assertions. |
+| `mri-code-verify` | Runs the repository's checks (prek when configured, else its own test and lint commands) and confirms the output before any success claim. |
 | `mri-code-worktrees` | Ensures an isolated workspace (native tools, or a git worktree fallback) before implementation. |
+
+## Agents
+
+The skills hand some work to dedicated Claude Code agents, shipped in `agents/`. Without them,
+the skills fall back to a general subagent with the same prompt, except
+`mri-code-adversarial-review`, which needs `doc-reviewer`.
+
+| Agent | Used by | Does |
+|---|---|---|
+| `code-implementer` | `mri-code-implement` | Implements one task test-first and returns the evidence. |
+| `code-reviewer` | `mri-code-implement` | Reviews a task or the whole branch, read-only. |
+| `code-researcher` | the three research skills | Answers one research question with cited sources. |
+| `doc-reviewer` | `mri-code-adversarial-review` | Hostile second reading of a document, read-only. |
 
 ## Where the work lives
 
-Generated artifacts are written to `.mri_code/docs/<project>/`:
+Pipeline documents are written to `docs/` at the project's git root:
 
-- `brief.md`, `spec.md`, `plan.md` — the outputs of brainstorm/design/devplan.
-- `progress.md` — the phase tracker `/mri-code-resume` reads to pick the pipeline back up.
+- `brief.md`, `spec.md`, `plan.md`: the outputs of brainstorm, design and devplan.
+- `progress.md`: the phase tracker `/mri-code-resume` reads to pick the pipeline back up.
+- research and context documents: `research-*.md`, `project-context.md`.
 
-State lives on disk, not in the conversation — so a session can end and resume cleanly. How
-this is wired into the deployed module is covered in **[architecture.md](architecture.md)**.
+Implementation bookkeeping (task briefs, reports, the task ledger) goes to a git-ignored `.sdd/`
+directory. State lives on disk, not in the conversation, so a session can end and resume cleanly.

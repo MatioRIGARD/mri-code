@@ -1,0 +1,81 @@
+#!/usr/bin/env bash
+# Resolve and ensure the directory SDD uses for one kind of artifact, and print
+# its absolute path:
+#   - default     text that records the work: task briefs, implementer reports,
+#                 the task ledger;
+#   - --scratch   short-lived or bulky output: review packages, the per-task
+#                 scratch directories (copies, venvs, throwaway repos).
+#
+# The workspace lives in the working tree (not under .git/) because Claude Code
+# treats .git/ as a protected path and denies agent writes there — which blocks
+# an implementer subagent from writing its report file.
+#
+# Location, per the mri-agent doctrine (`06-ai/instructions/common.md` § Git):
+#   - repo with a 01-sessions/ directory (the mri-agent toolbox itself): the work
+#     belongs to one session, never to a shared directory.
+#       text    -> 01-sessions/<id>/sdd/            (versioned with the session)
+#       scratch -> 02-workspace/sessions/<id>/sdd/  (never versioned)
+#     The session id comes from the SESSION_ID argument, else $MRI_SESSION, else
+#     the current `session/<id>` branch; 01-sessions/<id>/ must already exist.
+#     Without a session the script fails and creates nothing.
+#   - any other repo (a hosted project under 03-projects/, or a standalone clone)
+#       text    -> .sdd/          scratch -> .sdd/scratch/
+#     in its own working tree, git-ignored by a self-ignoring .gitignore, so
+#     nothing leaks across repos.
+# The names are fixed, not date-stamped: /mri-code-resume must find the ledger of
+# a pipeline started in an earlier conversation.
+#
+# Single source of truth for these locations, so task-brief and review-package
+# cannot drift to different directories.
+#
+# Usage: sdd-workspace [--scratch] [SESSION_ID]
+set -euo pipefail
+
+scratch=0
+if [ "${1:-}" = "--scratch" ]; then
+  scratch=1
+  shift
+fi
+[ $# -le 1 ] || { echo "usage: sdd-workspace [--scratch] [SESSION_ID]" >&2; exit 2; }
+
+root=$(git rev-parse --show-toplevel)
+
+if [ ! -d "$root/01-sessions" ]; then
+  mkdir -p "$root/.sdd"
+  printf '*\n' > "$root/.sdd/.gitignore"
+  if [ "$scratch" -eq 1 ]; then
+    mkdir -p "$root/.sdd/scratch"
+    cd "$root/.sdd/scratch" && pwd
+  else
+    cd "$root/.sdd" && pwd
+  fi
+  exit 0
+fi
+
+session=${1:-${MRI_SESSION:-}}
+if [ -z "$session" ]; then
+  branch=$(git symbolic-ref --quiet --short HEAD || true)
+  case "$branch" in
+    session/*) session=${branch#session/} ;;
+  esac
+fi
+if [ -z "$session" ]; then
+  echo "sdd-workspace: no session — pass SESSION_ID or set MRI_SESSION (01-sessions/<id>)," >&2
+  echo "or work on a session/<id> branch" >&2
+  exit 2
+fi
+case "$session" in
+  */* | .* ) echo "sdd-workspace: invalid session id: $session" >&2; exit 2 ;;
+esac
+if [ ! -d "$root/01-sessions/$session" ]; then
+  echo "sdd-workspace: no session directory 01-sessions/$session" >&2
+  exit 2
+fi
+
+if [ "$scratch" -eq 1 ]; then
+  dir="$root/02-workspace/sessions/$session/sdd"
+else
+  dir="$root/01-sessions/$session/sdd"
+fi
+mkdir -p "$dir"
+cd "$dir" && pwd

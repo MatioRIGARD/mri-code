@@ -25,13 +25,3 @@ uv.lock
 *.swp
 .idea/
 .vscode/
-
-# Artifacts from a self-install (dogfood) — the source lives in payload/
-/.claude/
-/.mri_code/
-/.agents/
-/AGENTS.md
-/CLAUDE.md
-/.mcp.json
-/TODO_MRI_CODE_INSTALL.md
-/TODO_MRI_CODE_UNINSTALL.md

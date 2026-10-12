@@ -1,0 +1,21 @@
+# Contrôles du paquet. prek les lance depuis la racine du dépôt (mode workspace),
+# dans le dossier du paquet, seulement quand un de ses fichiers est concerné.
+# Ce fichier est identique dans chaque paquet : les réglages vivent dans pyproject.toml.
+repos:
+  - repo: local
+    hooks:
+      - id: ruff
+        name: ruff
+        entry: uv run --quiet ruff check .
+        language: system
+        pass_filenames: false
+      - id: mypy
+        name: mypy
+        entry: uv run --quiet mypy
+        language: system
+        pass_filenames: false
+      - id: pytest
+        name: pytest
+        entry: uv run --quiet pytest -q --no-header -p no:cacheprovider
+        language: system
+        pass_filenames: false
