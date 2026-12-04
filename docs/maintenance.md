@@ -1,45 +1,28 @@
 # Maintenance
 
-The source of these skills is the author's agent toolbox, `mri-agent`, where they are used
-daily. This repository is a hand-made copy of them, adapted to run anywhere. It is meant to be
-merged back later, so its layout mirrors the toolbox's.
+These skills come from the author's own agent toolbox, where they are used daily. This
+repository is a **snapshot export** of them: the toolbox stays the single source, and each
+release here is one commit produced from it, without the toolbox's history. Do not expect
+commits to land here one by one.
 
-## Mapping
+## Contributions
 
-| This repository | mri-agent |
-|---|---|
-| `skills/mri-code-*/` | `06-ai/skills/mri-code/mri-code-*/` |
-| `skills/mri-code-shared/models.md`, `constitution.md`, `templates/` | `06-ai/skills/mri-code/models.md`, `constitution.md`, `templates/` |
-| `agents/<name>.md` | `06-ai/agents/<name>.md` (`code-implementer`, `code-reviewer`, `code-researcher`, `doc-reviewer`) |
+Issues and pull requests are welcome. An accepted change is reapplied by hand in the toolbox,
+then comes back here with the next export: the pull request itself is closed, not merged.
 
-`mri-android-emulator`, also filed under `06-ai/skills/mri-code/` in the toolbox, is not part
-of mri-code and is not copied.
+## Portability rules the sources follow
 
-## Adaptations made in the copy
+The skills are written to run anywhere, from the toolbox and from this repository alike:
 
-The toolbox copy refers to its own layout. When copying, apply these changes:
-
-1. `06-ai/skills/mri-code/{models.md,constitution.md,templates/}` → `../mri-code-shared/…`,
-   relative to the skill directory.
-2. `03-projects/<project>/docs/` → `docs/` (the project's git root).
-3. Session-specific rules (`01-sessions/`, `02-workspace/`, `MRI_SESSION`, the `dcg` guardrail)
-   → the generic case. `scripts/sdd-workspace` is copied unchanged: its session branch only
-   applies in a repository with a `01-sessions/` directory.
-4. "root `CLAUDE.md` prohibition" → the project's instruction file (`CLAUDE.md` or `AGENTS.md`).
-5. `models.md`: the tier-to-model mapping is stated in the file instead of coming from the
-   toolbox's `models.toml`.
-
-After a copy, this search must return nothing but the `01-sessions/` line of
-`mri-code-implement/SKILL.md` and the header of `scripts/sdd-workspace`:
-
-```bash
-grep -rnE '06-ai|01-sessions|02-workspace|03-projects|mri-agent|toolbox|MRI_SESSION|\bdcg\b' skills agents
-```
-
-## Toward a single source
-
-Once the toolbox skills use these portable paths themselves, the copy becomes a plain mirror,
-and the repository can be published straight from the toolbox (for example with `git subtree`).
+1. A skill reads shared files by the relative path `../mri-code-shared/`, from its own
+   directory; `mri-code-shared/` is installed next to the skills, never as a skill.
+2. Pipeline documents live in `docs/` at the project's git root.
+3. Rules that belong to one environment (work sessions, scratch folders, command guardrails)
+   stay in that environment's instruction file. A skill only says "the scratch directory your
+   instructions name". The implementation workspace defaults to a git-ignored `.sdd/`; a
+   repository that wants another place provides an executable `.sdd-locate` at its root.
+4. Prohibitions are those of the project's instruction file (`CLAUDE.md` or `AGENTS.md`).
+5. `models.md` states the tier-to-model mapping itself; your instruction file can override it.
 
 ## Diagrams
 

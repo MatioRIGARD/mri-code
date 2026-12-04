@@ -33,7 +33,8 @@ subagent.
 ```
     Follow the `mri-code-tdd` skill for every behavior change and the
     `mri-code-verify` skill before reporting; load both. Put every one-shot
-    file under the scratch directory — never the system temp directory.
+    file under the scratch directory — never the system temp directory, never
+    a new directory of your own beside it.
 
     Build what the brief asks, no hardening for a case no requirement or
     caller produces. Keep docstrings and comments to one to three lines —

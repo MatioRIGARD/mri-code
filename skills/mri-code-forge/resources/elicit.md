@@ -1,17 +1,7 @@
----
-name: mri-code-elicit
-description: >-
-  Rework the last output or a named document through a critique method — Socratic, first
-  principles, pre-mortem, red team — and propose an improved version. Use when a draft needs
-  deepening or challenge before it is kept.
----
+# Critique methods — rework an output
 
-# mri-code-elicit — deepen/critique an output
-
-> ┌─ mri devtools ─┐
-
-**Goal**: improve the **last output** (a section of a brief/spec/plan, a decision, a piece of
-code) by applying an elicitation method, then feeding the improved version back in.
+Improve the **last output** (a section of a brief/spec/plan, a decision, a piece of code) or a
+named document by applying one or two critique methods, then feed the improved version back in.
 
 ## How to do it
 1. **Take the content to deepen** (the recent output, or whatever the user points to). Empty → ask.
@@ -33,10 +23,5 @@ code) by applying an elicitation method, then feeding the improved version back 
 Zero improvement found = suspicious → re-analyze or ask. Empty/unreadable content → stop.
 
 ## Tracking
-Optional skill: log the call in `docs/progress.md` ("Optional
-calls" section). Then return to the calling step.
-
----
-**User input:** the user's request that invoked this skill
-
-💡 **Suggested tier:** strong model (depth of critique) — see `../mri-code-shared/models.md`.
+Optional: log the call in `docs/progress.md` ("Optional calls" section).
+Then return to the calling step.

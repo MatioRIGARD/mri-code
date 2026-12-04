@@ -1,6 +1,9 @@
 ---
 name: mri-code-finish
-description: Use when implementation is complete, all tests pass, and you need to decide how to integrate the work - guides completion of development work by presenting structured options for merge, PR, or cleanup
+description: >-
+  Decide how to integrate finished work (merge, push, cleanup) once implementation is done and
+  checks pass. Use after mri-code-verify. Propose a PR, never open one. Not to close a whole work
+  session.
 ---
 
 # mri-code-finish — finish a development branch
@@ -121,9 +124,9 @@ git branch -d <feature-branch>
 
 #### Option 2: Propose a Push and a PR
 
-**Never run these yourself.** Pushing and opening a PR are outward-facing gestures: this
-repository's first hard prohibition reserves them for the user, and a proposal is the whole
-deliverable here. Print the commands and stop:
+**Never open the PR yourself**: it is an outward-facing gesture reserved for the user. Push a
+branch only when your instructions permit it, and never one they keep local (such as a
+work-session branch); otherwise propose the push too. Print what is left and stop:
 
 ```
 Ready to publish. Run these when you want them:
@@ -131,6 +134,8 @@ Ready to publish. Run these when you want them:
     git push -u origin <feature-branch>
     gh pr create --base <base-branch> --head <feature-branch>
 ```
+
+Drop the `git push` line when you already pushed the branch.
 
 **Do NOT clean up worktree** — the user needs it alive to iterate on PR feedback.
 

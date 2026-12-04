@@ -48,7 +48,7 @@ Never review a guess.
   the test you would run when you cannot run commands.
 - Warnings or noise in the reported test output are findings — test output should be pristine.
 - Put any one-shot file under the scratch directory given to you. Never use the system temp
-  directory or a harness scratchpad unless your instructions allow it.
+  directory or a harness scratchpad, and never create a directory of your own beside it.
 
 ## Part 1 — requirements
 
@@ -70,6 +70,9 @@ Compare the change against the requirements:
   Minor finding. A false one is Important, and its fix is the shorter true sentence or deletion.
 - **Tests:** do the new and changed tests verify real behavior rather than mocks, and are the
   change's edge cases covered?
+- **Test levels:** does every level the task requires (`../mri-code-shared/testing-levels.md`)
+  have its evidence? A missing level, a double under `tests/integration/`, or an edited
+  `validated` scenario card is an Important finding.
 - **Structure:** one clear responsibility per file, units testable on their own, the file structure
   the plan defines. Judge what this change contributed, not pre-existing file sizes.
 - **Whole-branch scope only:** migration and backward compatibility, security exposure, performance

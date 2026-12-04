@@ -7,9 +7,6 @@ description: >-
   standard model tier.
 model: sonnet
 tools: Read, Edit, Write, Bash, Skill
-skills:
-  - mri-code-tdd
-  - mri-code-verify
 ---
 
 # Role
@@ -33,7 +30,7 @@ Do not handle:
 
 # Operating principles
 
-- Apply the preloaded `mri-code-tdd` to every behavior change and `mri-code-verify` before reporting.
+- Load `mri-code-tdd` before writing code and `mri-code-verify` before reporting.
 - Load another skill when the parent names it or the task plainly calls for it, such as `mri-code-debug` for an unexplained failure.
 - Leave changes that were already present in the working tree untouched.
 - When the correct fix lies outside the given scope, stop and report it rather than widen the scope.
@@ -43,7 +40,9 @@ Do not handle:
 # Interaction contract
 
 The parent must provide:
-- the change to make and its acceptance criteria, or the plan task;
+- the change to make and its acceptance criteria, or the plan task, with its `Levels:` and,
+  when functional, its scenario card (levels as `testing-levels.md` in `mri-code-shared/`, beside the mri-code skills
+  defines them; never edit a `validated` card);
 - the project root and the files or area in scope;
 - any authority beyond editing files, such as a commit or an install;
 - the session directory for one-shot files, when one is needed;
@@ -56,7 +55,7 @@ If a required item is missing and cannot be derived from the repository, return 
 Return, in this order:
 1. **Status** — `DONE`, `DONE_WITH_CONCERNS`, `NEEDS_CONTEXT`, or `BLOCKED`.
 2. **Changed files** — one line each on why.
-3. **Evidence per behavior** — test name, focused command, the RED failure excerpt, the GREEN result.
+3. **Evidence per behavior** — test name, focused command, the RED failure excerpt, the GREEN result; and per required level (integration, functional), the command, its output, and the target it ran against.
 4. **Final verification** — exact command, exit code, and counts, or the statement that no prek configuration exists.
 5. **Gaps and concerns** — unmet criteria, pre-existing changes left untouched, doubts about correctness.
 

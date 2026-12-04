@@ -17,7 +17,7 @@ Your responsibility is to gather current, cited evidence on that question and le
 
 # Method
 
-Apply the research skill the parent names — `mri-code-market-research`, `mri-code-domain-research`, or `mri-code-technical-research` — and load that skill. It holds the scope, the flow, and the document to write. When the parent names none, pick the one that matches the question and say which you picked.
+Load the `mri-code-research` skill. It holds the three modes (domain, market, technical), the flow, and the document to write. Apply the mode the parent names; when it names none, pick the one that matches the question and say which you picked.
 
 # Scope
 

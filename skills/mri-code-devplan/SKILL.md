@@ -1,6 +1,8 @@
 ---
 name: mri-code-devplan
-description: Use when you have a spec or requirements for a multi-step task, before touching code
+description: >-
+  Write a step-by-step implementation plan from a spec or requirements. Use for a multi-step task
+  before touching code. Not to execute it: use mri-code-implement.
 ---
 
 # mri-code-devplan — turn a spec into a task plan
@@ -37,7 +39,7 @@ Only after the user approves do you write the plan to disk (see "Execution Hando
 unavailable (non-interactive run), fall back to presenting the plan inline and getting explicit approval
 before writing.
 
-**Context:** If working in an isolated worktree, it should have been created via the `mri-code-worktrees` skill at execution time.
+**Context:** Work happens on the branch or worktree your instructions name, created before the first file.
 
 **Save plans to:** `docs/plan.md` (written on approval)
 - (User preferences for plan location override this default)
@@ -96,6 +98,8 @@ independently testable deliverable.
 naming and copy rules, platform requirements — one line each, with exact
 values copied verbatim from the spec. Every task's requirements implicitly
 include this section.]
+- Test levels follow `../mri-code-shared/testing-levels.md`: each task
+  states its `Levels:`; integration and functional levels are proved, not assumed.
 - Docstrings and comments are short — one to three lines, the what and any
   non-obvious why. They never cite a task, the plan, a spec section, a review,
   or the history of the change.
@@ -116,7 +120,14 @@ implementers.
 **Files:**
 - Create: `exact/path/to/file.py`
 - Modify: `exact/path/to/existing.py:123-145`
-- Test: `tests/exact/path/to/test.py`
+- Test (one line per level required): unit `tests/exact/path/to/test.py`; integration
+  `tests/integration/test_<boundary>.py`; functional `tests/functional/test_<card>.py`, each
+  started from its model (`testing-levels.md` § Writing a new test)
+
+**Levels:** unit | integration | functional — chosen by the rule of
+`../mri-code-shared/testing-levels.md` (process boundary → integration; user-visible →
+functional). **Scenario:** `tests/scenarios/<name>.md` when functional (list every card the
+user must validate at the top of the plan). **Coverage:** UNIT-ONLY | PARTIAL | FULL.
 
 **Interfaces:**
 - Consumes: [what this task uses from earlier tasks — exact signatures]

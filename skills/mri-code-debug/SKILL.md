@@ -1,6 +1,8 @@
 ---
 name: mri-code-debug
-description: Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes
+description: >-
+  Find the root cause of a bug, failing test or unexpected behavior before proposing a fix. Use at
+  the first sign of a defect. Not for new features: use mri-code-tdd.
 ---
 
 # mri-code-debug — systematic debugging

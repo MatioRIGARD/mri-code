@@ -1,9 +1,9 @@
 ---
 name: mri-code-forge
 description: >-
-  Pressure-test an idea through a fixed panel of interrogating personas until it hardens,
-  clarifies, or dies cheaply. Use when an idea's unexamined assumptions must be attacked before
-  committing to it.
+  Pressure-test an idea through a panel of interrogating personas until it hardens, clarifies or
+  dies cheaply; or rework an existing output through one critique method. Use when assumptions
+  must be attacked or a draft deepened before it is kept.
 ---
 
 # mri-code-forge — harden an idea (pressure-test)
@@ -24,6 +24,12 @@ build it?".
 
 **Lead with questions, not lecturing. One question at a time, press on the weak points, don't
 let any vague claim slide.**
+
+## Reworking an existing output
+When the request is to deepen or critique an existing output (a brief section, a spec, a plan, a
+decision, code) rather than a half-formed idea, skip the panel and the exits: read
+`resources/elicit.md` (critique methods: Socratic, first principles, pre-mortem, red team...),
+choose one method, apply it, and propose the improved version.
 
 ## Input / output
 - Input: `docs/brief.md` (produced by the `mri-code-brainstorm` skill) or a direct idea.
@@ -79,14 +85,14 @@ become a panel debate: cross-examine what matters, then **synthesize into your n
   (update/add a "Hardening" section: locked decisions, rejected options + reasons,
   surviving weak points). Extremely short, in substance; no conversation recap. → next: the
   `mri-code-design` skill. **Optional side-steps first** (suggest when relevant, then return to the flow):
-  the `mri-code-market-research`, `mri-code-domain-research`, `mri-code-technical-research` skills to close a knowledge gap,
+  the `mri-code-research` skill (domain, market or technical mode) to close a knowledge gap,
   or the `mri-code-adversarial-review` skill to audit `brief.md` before designing.
 - **KILLED** — the idea doesn't hold. Say so plainly, **note why** in `brief.md`. Finding out
   early is a win. → next: the `mri-code-brainstorm` skill (start over).
 - **CLARIFIED** — better understood, but nothing to harden. Leave the notes as a trace; no
   handoff section. → next: the `mri-code-brainstorm` or `mri-code-design` skill depending on the user.
 
-No HTML keepsake (stripped gadget). The `brief.md` carries the result. Write the document in the configured document language (set in the project's `AGENTS.md` or `CLAUDE.md`, else the user's language).
+No HTML keepsake (stripped gadget). The `brief.md` carries the result. Write the document in the configured document language (see AGENTS.md).
 
 ## Tracking
 - Start: `forge` `[~]` in `docs/progress.md`.

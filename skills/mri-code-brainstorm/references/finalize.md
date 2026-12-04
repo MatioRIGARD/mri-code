@@ -15,7 +15,7 @@ here derives from them.
 ## Producing the brief
 Write **`docs/brief.md`** building on `assets/brief-template.md` (adapt
 aggressively: drop sections that don't earn their place, add what the product demands).
-Write the document in the configured document language (set in the project's `AGENTS.md` or `CLAUDE.md`, else the user's language).
+Write the document in the configured document language (see AGENTS.md).
 The brief must contain, at a minimum: problem, users, solution/value, scope (in/out),
 **measurable success criteria**, and the open assumptions/risks. It's the handoff artifact for
 the `mri-code-forge` skill (challenge) then the `mri-code-design` skill.

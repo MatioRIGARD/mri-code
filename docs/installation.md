@@ -13,7 +13,7 @@ ln -s ~/mri-code/agents/*.md ~/.claude/agents/
 ```
 
 Link **every** entry of `skills/`, including `mri-code-shared/`: the skills read
-`models.md`, `constitution.md` and the project templates from it, by the relative path
+`models.md`, `constitution.md`, `testing-levels.md` and the project templates from it, by the relative path
 `../mri-code-shared/`. Copying instead of linking works too, as long as you copy the same set.
 
 ## Claude Code, for one project only

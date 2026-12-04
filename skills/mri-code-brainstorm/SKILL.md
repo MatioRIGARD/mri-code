@@ -1,9 +1,9 @@
 ---
 name: mri-code-brainstorm
 description: >-
-  Facilitate a structured, challenging brainstorm that draws ideas out of the user with a catalog
-  of techniques, pushes on assumptions, and converges into a product brief. Use at the start of a
-  new idea or feature, before any design.
+  Run a challenging brainstorm that draws ideas out of the user and converges into a product brief.
+  Use at the start of a new idea or feature. Not for a presentation or promo video: use mri-
+  ideation-brainstorm.
 ---
 
 # mri-code-brainstorm — facilitated brainstorming
@@ -54,13 +54,13 @@ When divergence is exhausted / the user wants to decide → load `references/con
 
 ## Wrap-Up
 When it's ripe → load `references/finalize.md`: synthesis (mirror + connections), then writing the
-**`brief.md`** via `assets/brief-template.md`. Write the document in the configured document language (set in the project's `AGENTS.md` or `CLAUDE.md`, else the user's language).
+**`brief.md`** via `assets/brief-template.md`. Write the document in the configured document language (see AGENTS.md).
 
 ## The "challenge" lever (keep it active throughout)
 Question things, with arguments: **assumption listing** (+ a low-effort test that kills the idea),
 **pre-mortem**, **defend the counter-argument**, **5 Whys / first principles**, **personas** (novice,
 skeptic, attacker…). Respectful and progress-oriented: solidify, don't demolish. (For a deep challenge
-of a specific idea, suggest the `mri-code-forge` skill; to deepen an output, the `mri-code-elicit` skill.)
+of a specific idea, suggest the `mri-code-forge` skill; to deepen an output, the same skill (critique methods).)
 
 ## Tracking
 - At the **start**: mark `brainstorm` `[~]` in `docs/progress.md` (create it if missing).

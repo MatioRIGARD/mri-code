@@ -1,8 +1,8 @@
 ---
 name: mri-code-resume
 description: >-
-  Resume the mri code pipeline where it stopped by reading `progress.md` and re-entering the
-  current step. Use when returning to a project whose pipeline is already under way.
+  Resume the mri-code pipeline by reading `progress.md` and re-entering its current step. Use when a
+  pipeline is under way. Not for resuming a whole work session.
 ---
 
 # mri-code-resume — resume the pipeline
@@ -42,7 +42,7 @@ implement phase (owned by `mri-code-implement`).
 - [ ] finish
 
 ## Optional calls
-- market-research (after forge) → research-market.md
+- research (after forge) → research-<mode>.md
 - adversarial-review (brief) → 3 findings fixed
 
 ## Next step

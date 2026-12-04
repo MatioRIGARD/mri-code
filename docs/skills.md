@@ -17,7 +17,7 @@ writes the next.
 | Command | Does | In → out |
 |---|---|---|
 | `/mri-code-brainstorm` | Facilitated, challenging brainstorming — the agent draws ideas out of you, pushes on assumptions, then converges. | idea → `brief.md` |
-| `/mri-code-forge` | Pressure-tests the idea through a fixed multi-persona panel until it hardens, clarifies, or dies cheaply. | `brief.md` → *hardened* / *killed* |
+| `/mri-code-forge` | Pressure-tests the idea through a fixed multi-persona panel until it hardens, clarifies, or dies cheaply; or reworks any output through one critique method (Socratic, first principles, pre-mortem, red-team…). | `brief.md` → *hardened* / *killed* |
 | `/mri-code-design` | The analysis→execution **bridge**: takes product intent as given and designs the architecture. Runs in plan mode. | `brief.md` → `spec.md` |
 | `/mri-code-devplan` | Breaks the spec into an ordered plan of independent, checkable tasks. Runs in plan mode. | `spec.md` → `plan.md` |
 | `/mri-code-scaffold-python` | Scaffolds the project structure (uv + ruff + pytest + mypy, `src/` layout) from the template. New projects only. | `plan.md` → project skeleton |
@@ -31,11 +31,8 @@ Suggested at the right moment, then you return to the flow.
 
 | Command | Does | When |
 |---|---|---|
-| `/mri-code-elicit` | Reconsiders and deepens the last output (Socratic, first principles, pre-mortem, red-team…). | any output feels thin |
 | `/mri-code-adversarial-review` | Cynical audit of a document (brief, spec, plan, diff) → findings report; looks for what's missing as much as what's wrong. | before trusting a doc |
-| `/mri-code-market-research` | Market research (competition, customers, trends) on current web data, with cited sources. | after forge |
-| `/mri-code-domain-research` | Domain/industry research: expertise, terminology, patterns, regulatory constraints. | after forge |
-| `/mri-code-technical-research` | Technical research: feasibility, architecture options, libraries, integration patterns. | after forge |
+| `/mri-code-research` | Research on current web sources, with cited sources, in one mode: market (competition, customers, trends), domain (expertise, terminology, regulation) or technical (feasibility, options, libraries). | after forge |
 | `/mri-code-document-project` | Documents an existing (brownfield) project — structure, stack, conventions, how to run/test — to give the agent context. | ahead of brainstorm, on an existing repo |
 | `/mri-code-debug` | Systematic root-cause investigation before proposing fixes. | a bug or failing test |
 | `/mri-code-meta-prompt` | Turns a vague request into a precise, ready-to-use prompt. Standalone — outside the pipeline. | anytime |
@@ -49,7 +46,6 @@ Invoked automatically by the flow (mainly by `implement`) — not user entry poi
 |---|---|
 | `mri-code-tdd` | Red → green → refactor discipline for every feature or bugfix. |
 | `mri-code-verify` | Runs the repository's checks (prek when configured, else its own test and lint commands) and confirms the output before any success claim. |
-| `mri-code-worktrees` | Ensures an isolated workspace (native tools, or a git worktree fallback) before implementation. |
 
 ## Agents
 
@@ -61,7 +57,7 @@ the skills fall back to a general subagent with the same prompt, except
 |---|---|---|
 | `code-implementer` | `mri-code-implement` | Implements one task test-first and returns the evidence. |
 | `code-reviewer` | `mri-code-implement` | Reviews a task or the whole branch, read-only. |
-| `code-researcher` | the three research skills | Answers one research question with cited sources. |
+| `code-researcher` | `mri-code-research` | Answers one research question with cited sources. |
 | `doc-reviewer` | `mri-code-adversarial-review` | Hostile second reading of a document, read-only. |
 
 ## Where the work lives
@@ -73,4 +69,6 @@ Pipeline documents are written to `docs/` at the project's git root:
 - research and context documents: `research-*.md`, `project-context.md`.
 
 Implementation bookkeeping (task briefs, reports, the task ledger) goes to a git-ignored `.sdd/`
-directory. State lives on disk, not in the conversation, so a session can end and resume cleanly.
+directory, unless the repository provides an executable `.sdd-locate` that names another place
+(see `skills/mri-code-implement/scripts/sdd-workspace`). `sdd-workspace` runs that
+script as code: use the pipeline only in repositories you trust. State lives on disk, not in the conversation, so a session can end and resume cleanly.

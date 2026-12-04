@@ -62,4 +62,4 @@ docs/                  skill catalogue, installation, maintenance
 
 ## License
 
-[MIT](LICENSE) — © 2026 Mathieu RIGARD.
+[Apache-2.0](LICENSE) — © 2026 Mathieu RIGARD. See also [NOTICE](NOTICE).

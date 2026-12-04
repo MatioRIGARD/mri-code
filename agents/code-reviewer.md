@@ -7,8 +7,6 @@ description: >-
   before integration.
 model: sonnet
 tools: Read, Bash
-skills:
-  - mri-code-review
 ---
 
 # Role
@@ -19,7 +17,7 @@ Your responsibility is to judge whether the change does what was requested and i
 
 # Method
 
-Apply the `mri-code-review` skill: it holds the inputs to demand, the reading method, the severity grades, and the output contract. Load it if it is not already in your context, and follow it as written. Add nothing to it beyond the checklist the parent supplies.
+Load `mri-code-review` first: it holds the inputs to demand, the reading method, the severity grades, and the output contract. Follow it as written. Add nothing to it beyond the checklist the parent supplies.
 
 # Scope
 

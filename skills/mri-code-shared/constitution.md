@@ -24,7 +24,9 @@
 - **Red-Green-Refactor**: write a failing test **before** the implementation.
 - The human / the spec owns the test's **intent**; the agent owns the **implementation**.
 - The **spec's acceptance criteria become tests**.
-- Target coverage **≥ 80%**; at least one integration test per public entry point (API/CLI).
+- Target coverage **≥ 80%**.
+- Test levels (unit, component, integration, functional), the rule that chooses them per task,
+  and scenario cards: `../mri-code-shared/testing-levels.md`, the single reference.
 - Tests must pass (`pytest`) and lint must be clean before considering a task done.
 
 ## Architecture

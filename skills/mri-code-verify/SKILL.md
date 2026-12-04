@@ -30,6 +30,10 @@ Require fresh evidence before reporting code work as complete. When the reposito
 6. Check the request independently of the deterministic verdict:
    - every requested behavior is present;
    - the original bug symptom or acceptance case was exercised;
+   - every level the task requires (`../mri-code-shared/testing-levels.md`) has its evidence: command, output, commit and target
+     (local build or deployed URL). A required level without evidence makes the result NOT VERIFIED,
+     never PASS. Replay the scenario cards the diff selects
+     (`../mri-code-shared/testing-levels.md` § Scenario card);
    - no unrelated change was introduced;
    - documentation or generated output required by the repository was updated.
 7. Report the exact command, verdict, relevant counts, and any remaining gap. Claim completion only when the final prek run returned `0` and the requirements checklist is complete.

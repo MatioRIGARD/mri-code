@@ -1,6 +1,8 @@
 ---
 name: mri-code-implement
-description: Use when executing implementation plans with independent tasks in the current session
+description: >-
+  Execute an approved implementation plan task by task in the current session, with review between
+  tasks. Use once a plan exists. Not to write the plan: use mri-code-devplan.
 ---
 
 # mri-code-implement — execute a plan (subagent-driven, TDD)
@@ -112,8 +114,8 @@ strong model; a subtle concurrency change does.
 
 **Name the model when you dispatch an agent that has no definition of its own.** An
 omitted model inherits your session's model — often the most capable and most
-expensive — which silently defeats this section. An installed agent definition
-(this repository's `agents/`) already carries its tier; let it stand.
+expensive — which silently defeats this section. An agent with a definition
+of its own already carries its tier; let it stand.
 
 **Turn count beats token price.** Wall-clock and context cost scale with how
 many turns a subagent takes, and the weak model routinely takes 2-3× the
@@ -252,6 +254,8 @@ and is re-read on every later turn. Hand artifacts over as files:
   uniquely named file and prints the path. The brief also carries the
   plan's `## Global Constraints` section, prepended: the brief is
   self-sufficient, so never re-paste the constraints into the prompt.
+  The brief carries the task's `Levels:` and, when functional, its scenario card; the
+  implementer proves each level as `../mri-code-shared/testing-levels.md` defines it.
   Compose the dispatch so the brief stays the single source of
   requirements. Your dispatch should
   contain: (1) one line on where this task fits in the project; (2) the
@@ -279,8 +283,10 @@ and is re-read on every later turn. Hand artifacts over as files:
 
 - **By default**, everything stays in the repository's own git-ignored `.sdd/`, scratch under
   `.sdd/scratch/`.
-- **In a repository with a `01-sessions/` directory** (the author's session layout), the work
-  belongs to a session instead: see the header of `scripts/sdd-workspace`.
+- **A repository can own these locations**: an executable `.sdd-locate` at the root of its main
+  checkout receives the same arguments and prints the directory. Follow its error message when
+  it refuses (for example a missing work-session id to pass as the argument); never create a
+  shared directory to work around it.
 
 ## Durable Progress
 
@@ -294,8 +300,8 @@ a ledger file, not only in todos.
   "Where the files go"). Tasks listed there as complete are DONE — do not re-dispatch them;
   resume at the first task not marked complete.
 
-  (Distinct from the pipeline `progress.md` in `docs/`, which tracks *phases*.
-  This task ledger tracks *tasks* within the implement phase; it is git-ignored under `.sdd/`.)
+  (Distinct from the pipeline `docs/progress.md`, which tracks *phases*. This task ledger
+  tracks *tasks* within the implement phase; it stays where `sdd-workspace` puts it.)
 - When a task's review comes back clean, append one line to the ledger in
   the same message as your other bookkeeping:
   `Task N: complete (commits <base7>..<head7>, review clean)`.
@@ -446,7 +452,7 @@ Done!
 ## Integration
 
 **Required workflow skills:**
-- **mri-code-worktrees** - Ensures isolated workspace (creates one or verifies existing)
+- **Your branch or worktree** - Created as your instructions require, before the first file
 - **mri-code-devplan** - Creates the plan this skill executes
 - **mri-code-review** - The review method every reviewer you dispatch applies
 - **mri-code-finish** - Complete development after all tasks

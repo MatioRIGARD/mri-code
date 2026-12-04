@@ -1,6 +1,8 @@
 ---
 name: mri-code-scaffold-python
-description: Use when initializing/scaffolding the Python project structure (uv + ruff + pytest + mypy, src/ layout) from the mri-code-shared python-uv template, once the spec and plan are ready and before writing feature code. Respects the mri-code constitution.
+description: >-
+  Scaffold a Python project (uv, ruff, pytest, mypy, src/ layout) from the `mri-code-shared`
+  python-uv template. Use once spec and plan are ready, before feature code.
 ---
 
 # mri-code-scaffold-python — scaffold a Python project (uv + ruff + pytest)
@@ -41,7 +43,7 @@ PROJECT_DESCRIPTION="Small todo API."   # avoid the '/' character (sed delimiter
 
 SKILL_DIR="<absolute path of this skill's directory>"
 SRC="$SKILL_DIR/../mri-code-shared/templates/python-uv"
-STAGE="$(mktemp -d)/scaffold_stage_$PACKAGE_NAME"   # or the scratch directory your instructions name
+STAGE="<scratch directory your instructions allow>/scaffold_stage_$PACKAGE_NAME"   # mktemp -d if none is named
 
 # 1) Render the template in an ISOLATED staging dir. Substitution can only ever touch this copy.
 mkdir -p "$STAGE"
@@ -73,7 +75,7 @@ cp -n "$STAGE"/.env.example "$STAGE"/.pre-commit-config.yaml "$STAGE"/.python-ve
       "$STAGE"/README.md "$STAGE"/pyproject.toml .
 mkdir -p "src/$PACKAGE_NAME" tests
 cp -n "$STAGE/src/$PACKAGE_NAME/"* "src/$PACKAGE_NAME/"
-cp -n "$STAGE/tests/"* tests/
+cp -rn "$STAGE/tests/." tests/              # with integration/, functional/, scenarios/
 
 # 5) The staging copy is no longer needed; remove it only if your instructions allow it.
 ```
